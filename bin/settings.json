@@ -28,14 +28,14 @@
         "toolOffset": 0
       },
       "vehicle": {
-        "goalPointLookAhead": 0.6,
+        "goalPointLookAhead": 0.8,
         "goalPointLookAheadMult": 1.5,
         "stanleyHeadingErrorGain": 1,
         "stanleyDistanceErrorGain": 1,
         "stanleyIntegralGainAB": 1,
         "maxSteerAngle": 60,
         "wheelbase": 0.65,
-        "purePursuitIntegralGain": 0.5,
+        "purePursuitIntegralGain": 0.0,
         "purePursuitIntegralGainMinMax0-1": 0.5,
         "wheelbase_In" : "m"
       }

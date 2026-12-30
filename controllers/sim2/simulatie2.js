@@ -38,8 +38,17 @@ module.exports = function (sim) {
 		var longitude = Properties.Settings.Default.setGPS_Longitude;
 
 		function DoSimTick(_st) {
+			console.log("SIMULATOR ACTIEF: simulatie2.js", _st);
 			steerAngle = _st;
-			temp = (stepDistance * Math.tan(steerAngle * 0.0165329252) / 3.3);
+
+			const virtualWheelbase = 0.65;
+
+			temp =
+				stepDistance *
+				Math.tan(steerAngle * Math.PI / 180) /
+				virtualWheelbase;
+
+			//temp = (stepDistance * Math.tan(steerAngle * 0.0165329252) / 3.3);
 			headingTrue += temp;
 			if (headingTrue > (2.0 * Math.PI)) headingTrue -= (2.0 * Math.PI);
 			if (headingTrue < 0) headingTrue += (2.0 * Math.PI);
@@ -52,7 +61,6 @@ module.exports = function (sim) {
 
 			speed = Math.round(1.944 * stepDistance * 5.0, 1);
 			console.log('speed : ' + speed)
-			
 			
 			let sbSendText = BuildGGA()
 			return sbSendText

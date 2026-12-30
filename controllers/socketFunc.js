@@ -1,6 +1,5 @@
-var s = require('../bin/settings.json') //laad json-data uit bestand
-var mower // ==> geen risico op motoraansturing (zie ook socketAPI)
-//var mower = require('../lib/Mower')
+const { s, Mower} = require('../bin/config')
+const mower = Mower
 
 //cc:touchbesturing#4; Steering doorgeven naar steeringMath
 exports.KeyReceived = function (data) {

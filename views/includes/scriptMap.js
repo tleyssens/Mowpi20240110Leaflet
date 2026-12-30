@@ -24,17 +24,11 @@ joystick._container.addEventListener("mousedown", function(){
     //console.log('down')
     down = 1;
 })
-joystick.addEventListener('touchEnd', function(){
-    //console.log('up')
-    down = 0;
-})
-joystick._container.addEventListener('mouseup', function(){
-    //console.log('up')
-    down = 0;
-})
+joystick.addEventListener('touchEnd', stopJoystick);
+joystick._container.addEventListener('mouseup', stopJoystick);
+
 var speedSlider = document.getElementById("SpeedSlider")
 var speedOutput = document.getElementById("SpeedSliderValue")
-
 speedOutput.innerHTML = speedSlider.value
 speedSlider.oninput = function () {
     speedOutput.innerHTML = this.value
@@ -87,7 +81,6 @@ pureSlider.oninput = function () {
 
 var trackPath,
     trajectPath = [];
-
 let prevFutureMarker = null
 let prevTargetpointMarker = null
 let prevPpCircle = null
@@ -321,7 +314,15 @@ function initMap() { //wordt gestart vanuit maplayout.pug (callback=initMap)
     })
 
 }
+function stopJoystick() {
+    down = 0;
 
+    socket.emit('key', {
+        Key: 'Steering',
+        speed: 0,
+        steer: 0
+    })
+}
 function placeTargetpoint(position, map, title) {
     //if(title == undefined)
 

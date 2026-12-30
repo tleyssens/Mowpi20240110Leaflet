@@ -34,8 +34,15 @@ class NMEA {
 		this.steerangle = 0
 	}
 	DoSimTick(_st) {
+		//console.log("SIMULATOR ACTIEF: NMEAsimTom.js", _st);
 		let steerAngle = _st;
-		let temp = (this.stepDistance * Math.tan(steerAngle * 0.0165329252) / 3.3);
+		//let temp = (this.stepDistance * Math.tan(steerAngle * 0.0165329252) / 3.3);
+		const virtualWheelbase = 0.65;
+		let temp =
+			this.stepDistance *
+			Math.tan(steerAngle * Math.PI / 180) /
+			virtualWheelbase;
+
 		this.headingTrue += temp;
 		if (this.headingTrue > (2.0 * Math.PI)) this.headingTrue -= (2.0 * Math.PI);
 		if (this.headingTrue < 0) this.headingTrue += (2.0 * Math.PI);

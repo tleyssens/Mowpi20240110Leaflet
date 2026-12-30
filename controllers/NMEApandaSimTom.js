@@ -33,6 +33,7 @@ class NMEA {
 		this.steerangle = 0
 	}
 	DoSimTick(_st) {
+		console.log("SIMULATOR ACTIEF: NMEApandaSimTom.js", _st);
 		debugNMEApandaSimTom("_st", _st)
 		let steerAngle = _st;
 		let temp = (this.stepDistance * Math.tan(steerAngle * 0.0165329252) / 3.3);

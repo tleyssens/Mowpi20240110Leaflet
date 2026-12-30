@@ -15,31 +15,6 @@ module.exports = function (s) { //Tom: bijgezet
     socketApi.io = io;
     var mower = Mower;
     let sensoraanwezig = false
-    //let sim = new common.simu()
-    //var nmeaSim = require('./controllers/NMEAsimTom.js')
-    //var split = require('split')
-
-    // test 20240227
-    // const{SerialPort} = require('serialport');
-    // var port = "COM3";
-    // var message = "1";
-
-    // SerialPort.list().then(ports => {
-    //     ports.forEach(function(port) {
-    //         SocketApiDebug(port.path)
-    //     })
-    // })
-    
-    // var serialPort = new SerialPort({path: '/dev/ttyS3', baudRate: 9600 });
-
-    // serialPort.write(message, function(err) {
-    //     if (err) {
-    //         return console.log("Error on write: ", err.message);
-    //     }
-    //     console.log("Message sent successfully");
-    // });
-
-
     let socketFunc = require('./controllers/socketFunc')
     let nmeaFunc = require('./controllers/nmeaFunc')
     //let gpsFunc = require('./controllers/gpsFunc')

@@ -39,7 +39,6 @@ class Mower {
 			this.LMotor.drive(0)
 			this.RMotor.drive(0)
 			this.state = "stopped"
-			//console.log('vanuit Mower class: stopped')
 	}
 	cleanup() {
 			this.LMotor.cleanup()

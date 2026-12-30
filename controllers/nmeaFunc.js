@@ -106,9 +106,28 @@ exports.KeyReceived = function (data) { //simulatie
     case "Steering":
       var X = parseFloat(data.steer);
       var Y = parseFloat(data.speed);
+
       debugNmeaFunc("101 steerangle in key %s", map_range(X, -250, 250, -90, 90));
       nmeaStream.nmea.steerangle = map_range(X, -250, 250, -90, 90);
       nmeaStream.nmea.stepDistance = map_range(Y, -250, 250, -0.2, 0.2);
+      // Dezelfde joystickberekening als socketFunc.js
+      const V = (250 - Math.abs(X)) * (Y / 250) + Y;
+      const W = (250 - Math.abs(Y)) * (X / 250) + X;
+
+      const LM = (V + W) / 2;
+      const RM = (V - W) / 2;
+
+      console.log(
+          "Joystick ",
+          "X =", X.toFixed(1),
+          "Y =", Y.toFixed(1),
+          "LM =", LM.toFixed(1),
+          "RM =", RM.toFixed(1)
+      );
+      if (Mower.simulatie) {
+        s.GUI.LM = LM;
+        s.GUI.RM = RM;
+      }
       break;
     case "clickTarget":
       if (!s.pos) s.pos = {}
@@ -364,7 +383,7 @@ function startParsing(stream, s, socketList) {
         autosteer.update(gps, socketList)
         AutosteerVorige = true
         nmeaStream.nmea.stepDistance = 0.05; //(1,8km/u)         
-        nmeaStream.nmea.steerangle = s.GUI.mf.guidanceLineSteerAngle * 0.01 *1.50;// was 0.01*1.5 hogere factor is korter draaien 1.85
+        nmeaStream.nmea.steerangle = s.GUI.mf.guidanceLineSteerAngle * 0.01 //hogere factor is korter draaien
         if (s.GUI.NMEA.choice === "Simulatie") { 
           s.GUI.angleIMU = nmeaStream.nmea.steerangle; //blauwe pijl
         } 
@@ -398,9 +417,14 @@ function startParsing(stream, s, socketList) {
       }
       mower.stop()
     }
+    console.log(
+      "Motor diagnose:",
+      "driveEnable =", s.GUI.driveEnable,
+      "LM =", s.GUI.LM,
+      "RM =", s.GUI.RM
+    );
     if (s.GUI.driveEnable) {
       // Motoren aansturen
-      //driveTest("via gps")
       mower.drive(s.GUI.LM, s.GUI.RM);
     } else {
       mower.stop() //simulatie valt uit anders?
